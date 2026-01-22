@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nidan Vitals Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+<div class="container">
+    <h1 class="mb-4">Patient Registry</h1>
+
+    <form method="get" class="mb-3 d-flex gap-2">
+        <input type="text" class="form-control" name="search" placeholder="Search by Patient ID">
+        <button type="submit" class="btn btn-primary">Search</button>
+        
+    </form>
+
+    <div class="mb-3">
+        <a href="/?filter=All" class="btn btn-outline-primary">All</a>
+        <a href="/?filter=Normal" class="btn btn-outline-success">Normal</a>
+        <a href="/?filter=Overweight" class="btn btn-outline-warning">Overweight</a>
+        <a href="/?filter=Obese" class="btn btn-outline-danger">Obese</a>
+        <a href="/add" class="btn btn-success float-end">Add Patient</a>
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>Patient ID</th>
+            <th>Height (cm)</th>
+            <th>Weight (kg)</th>
+            <th>BMI</th>
+            <th>Blood Pressure</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${patients.isEmpty()}">
+            <td colspan="6" class="text-center">No patient found</td>
+        </tr>
+        <tr th:each="p : ${patients}">
+            <td th:text="${p.patientId}"></td>
+            <td th:text="${p.heightCm}"></td>
+            <td th:text="${p.weightKg}"></td>
+            <td th:text="${p.bmi}"></td>
+            <td th:text="${p.systolicBp} + '/' + ${p.diastolicBp}"></td>
+            <td>
+                <span th:text="${p.bmiCategory}" 
+                      th:classappend="'badge ' +
+                                       (${p.bmiCategory}=='Normal'?'bg-success':'') +
+                                       (${p.bmiCategory}=='Overweight'?'bg-warning':'') +
+                                       (${p.bmiCategory}=='Obese'?'bg-danger':'') +
+                                       (${p.bmiCategory}=='Underweight'?'bg-info':'')"></span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
